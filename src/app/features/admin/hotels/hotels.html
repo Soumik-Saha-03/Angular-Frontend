@@ -1,0 +1,113 @@
+<div class="page">
+  <div class="page-header">
+    <h1>🏨 Hotel Management</h1>
+    <p>Manage all hotels — approve pending registrations or remove listings.</p>
+  </div>
+
+  <div class="toolbar">
+    <input type="text" [(ngModel)]="search" placeholder="Search by name or location..."
+      class="search-input" (keyup.enter)="onSearch()" />
+    <button class="btn-search" (click)="onSearch()">Search</button>
+    <button class="btn-reset" (click)="search=''; loadHotels()">Reset</button>
+  </div>
+
+  <div *ngIf="loading()" class="loading">Loading hotels...</div>
+
+  <div *ngIf="!loading()" class="section-card">
+    <div *ngIf="hotels().length === 0" class="empty">No hotels found.</div>
+    
+    <table *ngIf="hotels().length > 0" class="data-table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th>Location</th>
+          <th>Rating</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let hotel of hotels()">
+          <td>{{ hotel.hotelId }}</td>
+          <td>{{ hotel.name }}</td>
+          <td>{{ hotel.location }}</td>
+          <td>⭐ {{ hotel.rating | number:'1.1-1' }}</td>
+          <td>
+            <span class="badge" [class.approved]="hotel.approval" [class.pending]="!hotel.approval">
+              {{ hotel.approval ? 'Approved' : 'Pending' }}
+            </span>
+          </td>
+          <td>
+            <div class="action-buttons">
+              <button class="btn-view" (click)="viewDetails(hotel)">View</button>
+              
+              <button *ngIf="!hotel.approval" class="btn-approve" (click)="approve(hotel.hotelId)">
+                Approve
+              </button>
+              
+              <button class="btn-danger" (click)="delete(hotel.hotelId)">Delete</button>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="modal-overlay" *ngIf="selectedHotel() as h" (click)="closeDetails()">
+    <div class="modal-content" (click)="$event.stopPropagation()">
+      
+      <div class="modal-header">
+        <h2>Hotel Information</h2>
+        <button class="close-x" (click)="closeDetails()">&times;</button>
+      </div>
+      
+      <div class="modal-body">
+        <div class="detail-image-container">
+          <img *ngIf="h.imageUrl" 
+               [src]="formatImage(h.imageUrl)" 
+               class="detail-hero-img" 
+               alt="Hotel Preview">
+          <div *ngIf="!h.imageUrl" class="detail-img-placeholder">
+            <span>No Image Uploaded</span>
+          </div>
+        </div>
+
+        <div class="detail-grid">
+          <div class="detail-item">
+            <label>Hotel Name</label>
+            <p>{{ h.name }}</p>
+          </div>
+          <div class="detail-item">
+            <label>Location</label>
+            <p>📍 {{ h.location }}</p>
+          </div>
+          <div class="detail-item">
+            <label>Global Rating</label>
+            <p>⭐ {{ h.rating | number:'1.1-1' }} / 5.0</p>
+          </div>
+          <div class="detail-item">
+            <label>Approval Status</label>
+            <p>
+              <span [class.status-ok]="h.approval" [class.status-warn]="!h.approval">
+                {{ h.approval ? 'Active / Approved' : 'Waiting for Approval' }}
+              </span>
+            </p>
+          </div>
+          <div class="detail-item full-width">
+            <label>Amenities</label>
+            <p>{{ h.amenities || 'No amenities specified.' }}</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button *ngIf="!h.approval" class="btn-approve-large" (click)="approve(h.hotelId); closeDetails()">
+          Approve Registration
+        </button>
+        <button class="btn-close-modal" (click)="closeDetails()">Close</button>
+      </div>
+
+    </div>
+  </div>
+</div>

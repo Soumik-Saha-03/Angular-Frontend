@@ -1,0 +1,18 @@
+<div class="shell">
+  <nav class="navbar">
+    <div class="brand">🏨 SmartHotel</div>
+    <div class="nav-links">
+      <a routerLink="/guest/hotels"      routerLinkActive="active">🔍 Hotels</a>
+      <a routerLink="/guest/my-bookings" routerLinkActive="active">📋 My Bookings</a>
+      <a routerLink="/guest/reviews"     routerLinkActive="active">⭐ My Reviews</a>
+      <a routerLink="/guest/loyalty"     routerLinkActive="active">🎁 Loyalty</a>
+    </div>
+    <div class="nav-right">
+      <span class="user-name">👤 {{ auth.userName() }}</span>
+      <button class="btn-logout" (click)="logout()">Logout</button>
+    </div>
+  </nav>
+  <main class="main-content">
+    <router-outlet />
+  </main>
+</div>

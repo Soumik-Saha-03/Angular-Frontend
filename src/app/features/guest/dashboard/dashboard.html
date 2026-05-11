@@ -1,0 +1,57 @@
+<div class="page">
+  <div class="welcome-banner">
+    <div>
+      <h1>Welcome back, {{ auth.userName() }}! 👋</h1>
+      <p>Find your perfect stay and manage your bookings below.</p>
+    </div>
+    <a routerLink="/guest/hotels" class="btn-primary">🔍 Browse Hotels</a>
+  </div>
+
+  <div *ngIf="loading()" class="loading">Loading dashboard...</div>
+
+  <div *ngIf="!loading()" class="kpi-row">
+    <div class="kpi-card">
+      <div class="kpi-icon">📋</div>
+      <div class="kpi-value">{{ bookings().length }}</div>
+      <div class="kpi-label">Total Bookings</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-icon">✅</div>
+      <div class="kpi-value">{{ activeCount }}</div>
+      <div class="kpi-label">Active Bookings</div>
+    </div>
+    <div class="kpi-card loyalty-card">
+      <div class="kpi-icon">🎁</div>
+      <div class="kpi-value">{{ loyaltyPoints() }}</div>
+      <div class="kpi-label">Loyalty Points</div>
+    </div>
+  </div>
+
+  <div *ngIf="!loading()" class="section-card">
+    <div class="section-header">
+      <h2>Recent Bookings</h2>
+      <a routerLink="/guest/my-bookings" class="link-all">View All →</a>
+    </div>
+    <div *ngIf="recentBookings.length === 0" class="empty">No bookings yet. <a routerLink="/guest/hotels">Browse hotels</a> to get started!</div>
+    <table *ngIf="recentBookings.length > 0" class="data-table">
+      <thead>
+        <tr><th>Booking ID</th><th>Hotel ID</th><th>Check In</th><th>Check Out</th><th>Status</th></tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let b of recentBookings">
+          <td>#{{ b.bookingId }}</td>
+          <td>{{ b.hotelId }}</td>
+          <td>{{ b.checkInDate }}</td>
+          <td>{{ b.checkOutDate }}</td>
+          <td><span class="badge" [ngClass]="statusClass(b.status)">{{ b.status }}</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div *ngIf="!loading()" class="quick-links">
+    <a routerLink="/guest/my-bookings" class="quick-card">📋 My Bookings</a>
+    <a routerLink="/guest/reviews"     class="quick-card">⭐ My Reviews</a>
+    <a routerLink="/guest/loyalty"     class="quick-card">🎁 Loyalty Points</a>
+  </div>
+</div>

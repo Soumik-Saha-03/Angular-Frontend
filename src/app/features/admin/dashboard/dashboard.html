@@ -1,0 +1,69 @@
+<div class="page">
+  <div class="page-header">
+    <h1>Admin Dashboard</h1>
+    <p>Welcome back! Here's what's happening.</p>
+  </div>
+
+  <div *ngIf="loading()" class="loading">Loading dashboard...</div>
+
+  <div *ngIf="!loading()">
+    <!-- KPI Cards -->
+    <div class="kpi-grid">
+      <div class="kpi-card blue">
+        <div class="kpi-icon">👥</div>
+        <div class="kpi-info">
+          <p class="kpi-value">{{ totalUsers() }}</p>
+          <p class="kpi-label">Total Users</p>
+        </div>
+      </div>
+      <div class="kpi-card green">
+        <div class="kpi-icon">🏨</div>
+        <div class="kpi-info">
+          <p class="kpi-value">{{ approvedHotels() }}</p>
+          <p class="kpi-label">Approved Hotels</p>
+        </div>
+      </div>
+      <div class="kpi-card orange">
+        <div class="kpi-icon">⏳</div>
+        <div class="kpi-info">
+          <p class="kpi-value">{{ pendingHotels() }}</p>
+          <p class="kpi-label">Pending Approvals</p>
+        </div>
+      </div>
+      <div class="kpi-card purple">
+        <div class="kpi-icon">📅</div>
+        <div class="kpi-info">
+          <p class="kpi-value">{{ totalBookings() }}</p>
+          <p class="kpi-label">Total Bookings</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pending Approvals -->
+    <div class="section-card">
+      <h2>⏳ Pending Hotel Approvals</h2>
+      <div *ngIf="pendingList().length === 0" class="empty">No pending approvals.</div>
+      <table *ngIf="pendingList().length > 0" class="data-table">
+        <thead>
+          <tr>
+            <th>Hotel Name</th>
+            <th>Location</th>
+            <th>Manager ID</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let hotel of pendingList()">
+            <td>{{ hotel.name }}</td>
+            <td>{{ hotel.location }}</td>
+            <td>{{ hotel.managerId }}</td>
+            <td>
+              <button class="btn-approve" (click)="approve(hotel.hotelId)">✅ Approve</button>
+              <button class="btn-danger"  (click)="deleteHotel(hotel.hotelId)">🗑 Reject</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

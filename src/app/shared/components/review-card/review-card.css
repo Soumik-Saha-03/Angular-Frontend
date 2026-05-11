@@ -1,0 +1,41 @@
+.review-card {
+  background: white;
+  border-radius: 12px;
+  padding: 18px 20px;
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.06);
+  border: 1px solid #f0f0f0;
+}
+
+.review-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.reviewer-info { display: flex; align-items: center; gap: 8px; }
+.reviewer-avatar { font-size: 22px; }
+.reviewer-id { font-size: 13px; font-weight: 600; color: #555; }
+
+.review-meta { display: flex; align-items: center; gap: 10px; }
+.review-date { font-size: 12px; color: #aaa; }
+
+.review-comment {
+  font-size: 14px;
+  color: #333;
+  line-height: 1.6;
+  margin: 0 0 12px;
+}
+.review-comment.empty { color: #bbb; font-style: italic; }
+
+.manager-reply {
+  background: #f0f4ff;
+  border-left: 3px solid #0f3460;
+  border-radius: 0 8px 8px 0;
+  padding: 10px 14px;
+  margin-top: 4px;
+}
+.reply-label { font-size: 11px; font-weight: 700; color: #0f3460; text-transform: uppercase; letter-spacing: 0.5px; display: block; margin-bottom: 4px; }
+.reply-text  { font-size: 13px; color: #444; margin: 0 0 4px; line-height: 1.5; }
+.reply-date  { font-size: 11px; color: #aaa; }

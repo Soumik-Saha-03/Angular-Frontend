@@ -1,0 +1,133 @@
+<div class="page">
+  <div class="page-header">
+    <h1>🏨 My Hotel Profile</h1>
+    <p>Manage your hotel details and settings.</p>
+  </div>
+
+  <div *ngIf="loading()" class="loading">Loading hotel profile...</div>
+
+  <!-- ── REGISTER / CREATE FORM ─────────────────────────────────────────── -->
+  <div *ngIf="!loading() && noHotel()" class="form-card">
+    <h2>Register Your Hotel</h2>
+    <div *ngIf="errorMsg()"   class="error-msg">{{ errorMsg() }}</div>
+    <div *ngIf="successMsg()" class="success-msg">{{ successMsg() }}</div>
+
+    <!-- Single Image Section -->
+    <div class="gallery-section">
+      <div class="gallery-hero">
+        <!-- Display the single form.imageUrl if it exists -->
+        <img *ngIf="form.imageUrl" [src]="form.imageUrl" alt="Preview" class="gallery-hero-img" />
+        <div *ngIf="!form.imageUrl" class="gallery-placeholder">
+          <span>🏨</span>
+          <p>Add a hotel photo</p>
+        </div>
+      </div>
+
+      <!-- Action buttons for single image -->
+      <div class="btn-row" style="justify-content: center; margin-top: 10px;">
+        <label class="btn-pick-image" for="createImgInput">
+          📷 {{ form.imageUrl ? 'Change Photo' : 'Add Hotel Photo' }}
+        </label>
+        <button *ngIf="form.imageUrl" class="btn-danger" style="padding: 5px 15px;" (click)="form.imageUrl = ''">Remove</button>
+      </div>
+      
+      <!-- Removed 'multiple' attribute -->
+      <input id="createImgInput" type="file" accept="image/jpeg,image/png,image/webp,image/gif"
+        class="file-input-hidden" (change)="onFilesSelected($event)" />
+    </div>
+
+    <div class="form-grid">
+      <div class="form-group">
+        <label>Hotel Name *</label>
+        <input type="text" [(ngModel)]="form.name" class="form-input" placeholder="Grand Palace Hotel" />
+      </div>
+      <div class="form-group">
+        <label>Location *</label>
+        <input type="text" [(ngModel)]="form.location" class="form-input" placeholder="Mumbai, Maharashtra" />
+      </div>
+      <div class="form-group full-width">
+        <label>Amenities</label>
+        <input type="text" [(ngModel)]="form.amenities" class="form-input" placeholder="WiFi, Pool, Gym, Spa..." />
+      </div>
+    </div>
+
+    <button class="btn-primary" (click)="create()" [disabled]="saving()">
+      {{ saving() ? 'Creating...' : '+ Create Hotel' }}
+    </button>
+  </div>
+
+  <!-- ── HOTEL EXISTS ────────────────────────────────────────── -->
+  <ng-container *ngIf="!loading() && hotel() as h">
+    <div *ngIf="successMsg()" class="success-msg">{{ successMsg() }}</div>
+    <div *ngIf="errorMsg()"   class="error-msg">{{ errorMsg() }}</div>
+
+    <div class="profile-card">
+
+      <!-- Hero image -->
+      <div class="profile-hero">
+        <!-- Use h.imageUrl for view mode or form.imageUrl for edit mode -->
+        <img *ngIf="editMode() ? form.imageUrl : h.imageUrl" 
+             [src]="editMode() ? form.imageUrl : h.imageUrl" 
+             [alt]="h.name" class="profile-img" />
+        <div *ngIf="!(editMode() ? form.imageUrl : h.imageUrl)" class="profile-img-placeholder">🏨</div>
+
+        <div class="profile-status">
+          <span class="approval-badge" [class.approved]="h.approval" [class.pending]="!h.approval">
+            {{ h.approval ? '✅ Approved' : '⏳ Pending Approval' }}
+          </span>
+        </div>
+      </div>
+
+      <!-- Single Image Control Bar (Only shows in Edit Mode) -->
+      <div class="gallery-bar" *ngIf="editMode()" style="justify-content: center;">
+        <label class="bar-thumb-add" for="editImgInput" style="width: 120px;">
+          <span>📷</span>
+          <small>{{ form.imageUrl ? 'Replace' : 'Upload' }}</small>
+        </label>
+        <!-- Removed 'multiple' attribute -->
+        <input id="editImgInput" type="file" accept="image/jpeg,image/png,image/webp,image/gif"
+          class="file-input-hidden" (change)="onFilesSelected($event)" />
+      </div>
+
+      <!-- View mode -->
+      <div *ngIf="!editMode()" class="profile-info">
+        <div class="info-row"><span>Name</span>      <strong>{{ h.name }}</strong></div>
+        <div class="info-row"><span>Location</span>  <strong>{{ h.location }}</strong></div>
+        <div class="info-row"><span>Amenities</span> <strong>{{ h.amenities || '—' }}</strong></div>
+        <div class="info-row"><span>Rating</span>    <strong>⭐ {{ h.rating | number:'1.1-1' }}</strong></div>
+        <div class="btn-row">
+          <button class="btn-edit" (click)="editMode.set(true)">✏️ Edit Details</button>
+          <button class="btn-danger" (click)="deleteHotel()">🗑 Delete Hotel</button>
+        </div>
+      </div>
+
+      <!-- Edit mode -->
+      <div *ngIf="editMode()" class="profile-edit">
+        <p class="edit-hint" *ngIf="form.imageUrl">💡 Image previewed above. To update, click <strong>Replace</strong>.</p>
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label>Hotel Name *</label>
+            <input type="text" [(ngModel)]="form.name" class="form-input" />
+          </div>
+          <div class="form-group">
+            <label>Location *</label>
+            <input type="text" [(ngModel)]="form.location" class="form-input" />
+          </div>
+          <div class="form-group full-width">
+            <label>Amenities</label>
+            <input type="text" [(ngModel)]="form.amenities" class="form-input" />
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn-primary" (click)="save()" [disabled]="saving()">
+            {{ saving() ? 'Saving...' : '💾 Save Changes' }}
+          </button>
+          <button class="btn-cancel" (click)="cancelEdit()">Cancel</button>
+        </div>
+      </div>
+
+    </div>
+  </ng-container>
+</div>

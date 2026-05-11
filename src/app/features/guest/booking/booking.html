@@ -1,0 +1,60 @@
+<div class="page">
+  <div class="page-header">
+    <h1>💳 Complete Your Booking</h1>
+    <p>Review your booking details and proceed to payment.</p>
+  </div>
+
+  <div class="booking-layout">
+    <!-- Booking Summary -->
+    <div class="summary-card">
+      <h2>Booking Summary</h2>
+      <div class="summary-row"><span>Room ID</span>    <strong>#{{ roomId }}</strong></div>
+      <div class="summary-row"><span>Hotel ID</span>   <strong>#{{ hotelId }}</strong></div>
+      <div class="summary-row">
+        <span>Check In</span>
+        <strong>
+          <input type="date" [(ngModel)]="checkIn" class="inline-date" [min]="today" />
+        </strong>
+      </div>
+      <div class="summary-row">
+        <span>Check Out</span>
+        <strong>
+          <input type="date" [(ngModel)]="checkOut" class="inline-date" [min]="checkIn" />
+        </strong>
+      </div>
+      <div class="summary-divider"></div>
+      <div class="summary-row total">
+        <span>Amount</span>
+        <strong>₹{{ amount | number }}</strong>
+      </div>
+    </div>
+
+    <!-- Payment Form -->
+    <div class="payment-card">
+      <h2>Payment Options</h2>
+
+      <label class="form-label">Payment Method</label>
+      <div class="method-grid">
+        <label *ngFor="let m of paymentMethods" class="method-option" [class.selected]="paymentMethod === m">
+          <input type="radio" [(ngModel)]="paymentMethod" [value]="m" hidden />
+          <span>{{ m.replace('_', ' ') }}</span>
+        </label>
+      </div>
+
+      <div class="loyalty-row">
+        <label class="toggle-label">
+          <input type="checkbox" [(ngModel)]="redeemPoints" />
+          Redeem loyalty points
+          <span class="loyalty-bal">(Balance: {{ loyaltyBal() }})</span>
+        </label>
+      </div>
+
+      <div *ngIf="errorMsg()" class="error-msg">{{ errorMsg() }}</div>
+
+      <button class="btn-pay" (click)="pay()" [disabled]="processing()">
+        <span *ngIf="!processing()">🔒 Pay ₹{{ amount | number }}</span>
+        <span *ngIf="processing()">Processing...</span>
+      </button>
+    </div>
+  </div>
+</div>

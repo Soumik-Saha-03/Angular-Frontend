@@ -1,0 +1,117 @@
+.page-header-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; }
+.page-header-row h1 { font-size: 22px; color: #1a1a2e; margin: 0 0 4px; }
+.page-header-row p  { color: #888; font-size: 14px; margin: 0; }
+.loading, .empty { text-align: center; padding: 40px; color: #888; }
+
+.info-banner {
+  display: flex; align-items: flex-start; gap: 16px;
+  background: #e8f4fd; border: 1px solid #90caf9;
+  border-radius: 12px; padding: 16px 20px; margin-bottom: 20px;
+}
+.info-banner-icon { font-size: 24px; line-height: 1; flex-shrink: 0; }
+.info-banner-body strong { font-size: 14px; color: #0d47a1; display: block; margin-bottom: 4px; }
+.info-banner-body p { font-size: 13px; color: #1565c0; margin: 0; line-height: 1.5; }
+.success-msg { background: #d1e7dd; color: #0a3622; padding: 10px 14px; border-radius: 8px; font-size: 13px; margin-bottom: 16px; }
+.error-msg   { background: #f8d7da; color: #842029; padding: 10px 14px; border-radius: 8px; font-size: 13px; margin-bottom: 14px; }
+.file-input-hidden { display: none; }
+
+/* ── Buttons ──────────────────────────────────────────────────── */
+.btn-primary  { padding: 10px 22px; background: #e94560; color: white; border: none; border-radius: 8px; cursor: pointer; font-size: 14px; font-weight: 600; }
+.btn-primary:disabled { background: #ccc; cursor: not-allowed; }
+.btn-cancel   { padding: 10px 22px; background: #eee; color: #333; border: none; border-radius: 8px; cursor: pointer; font-size: 14px; }
+.btn-edit     { padding: 6px 12px; background: #0f3460; color: white; border: none; border-radius: 6px; cursor: pointer; font-size: 12px; }
+.btn-danger   { padding: 6px 12px; background: #e74c3c; color: white; border: none; border-radius: 6px; cursor: pointer; font-size: 12px; }
+
+/* ── Modal ────────────────────────────────────────────────────── */
+.form-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.45); display: flex; align-items: center; justify-content: center; z-index: 200; padding: 16px; }
+.form-modal {
+  background: white; border-radius: 14px; padding: 28px;
+  width: 540px; max-width: 100%; max-height: 90vh;
+  overflow-y: auto; box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+}
+.modal-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; }
+.modal-header h2 { font-size: 18px; font-weight: 700; color: #1a1a2e; margin: 0; }
+.modal-close { background: none; border: none; font-size: 18px; color: #888; cursor: pointer; padding: 4px; }
+.modal-close:hover { color: #333; }
+
+/* ── Gallery in modal ─────────────────────────────────────────── */
+.gallery-section { margin-bottom: 20px; display: flex; flex-direction: column; gap: 10px; }
+
+.gallery-hero {
+  position: relative; width: 100%; height: 180px;
+  border-radius: 10px; border: 2px dashed #ddd;
+  background: #f8f9fa; overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+}
+.gallery-hero-img { width: 100%; height: 100%; object-fit: cover; }
+.gallery-placeholder { display: flex; flex-direction: column; align-items: center; gap: 6px; color: #aaa; }
+.gallery-placeholder span { font-size: 36px; }
+.gallery-placeholder p { font-size: 12px; margin: 0; }
+.img-count {
+  position: absolute; bottom: 8px; right: 10px;
+  background: rgba(0,0,0,0.5); color: white;
+  padding: 2px 8px; border-radius: 20px; font-size: 11px; font-weight: 600;
+}
+
+/* Thumbnail strip */
+.gallery-thumbs { display: flex; gap: 8px; flex-wrap: wrap; }
+.thumb-wrap { position: relative; width: 60px; height: 60px; border-radius: 8px; overflow: hidden; border: 2px solid transparent; cursor: pointer; flex-shrink: 0; }
+.thumb-wrap.active { border-color: #e94560; }
+.thumb-img { width: 100%; height: 100%; object-fit: cover; }
+.thumb-remove {
+  position: absolute; top: 2px; right: 2px;
+  width: 18px; height: 18px; border-radius: 50%;
+  background: rgba(0,0,0,0.65); color: white; border: none;
+  font-size: 9px; cursor: pointer; display: flex; align-items: center; justify-content: center;
+}
+.thumb-add {
+  width: 60px; height: 60px; border-radius: 8px;
+  border: 2px dashed #ccc; background: #f8f9fa;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px; color: #aaa; cursor: pointer; flex-shrink: 0;
+}
+.thumb-add:hover { border-color: #0f3460; color: #0f3460; }
+
+.btn-pick-image {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 8px 18px; background: #0f3460; color: white;
+  border-radius: 8px; font-size: 13px; font-weight: 700; cursor: pointer; align-self: flex-start;
+}
+.btn-pick-image:hover { background: #1a4a8a; }
+
+/* ── Form fields ──────────────────────────────────────────────── */
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 20px; }
+.form-group { display: flex; flex-direction: column; gap: 5px; }
+.form-group.full-width { grid-column: 1 / -1; }
+.form-group label { font-size: 12px; font-weight: 600; color: #555; }
+.form-input { padding: 9px 12px; border: 1px solid #ddd; border-radius: 8px; font-size: 14px; }
+.form-input:focus { outline: none; border-color: #0f3460; }
+.checkbox-label { display: flex; align-items: center; gap: 8px; font-size: 14px; cursor: pointer; }
+.modal-actions { display: flex; gap: 12px; }
+
+/* ── Room cards grid ──────────────────────────────────────────── */
+.room-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 18px; }
+.empty-grid { color: #aaa; text-align: center; padding: 40px; grid-column: 1/-1; }
+
+.room-card { background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+
+.room-img-wrap { position: relative; height: 140px; background: #f0f0f0; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.room-img { width: 100%; height: 100%; object-fit: cover; }
+.room-img-ph { font-size: 40px; }
+.room-img-count {
+  position: absolute; bottom: 8px; right: 10px;
+  background: rgba(0,0,0,0.55); color: white;
+  padding: 2px 8px; border-radius: 20px; font-size: 11px; font-weight: 600;
+}
+
+.room-body { padding: 14px; }
+.room-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
+.room-type { font-size: 15px; font-weight: 700; color: #1a1a2e; }
+.avail-badge { padding: 3px 10px; border-radius: 20px; font-size: 11px; font-weight: 700; }
+.avail-badge.available   { background: #d1e7dd; color: #0a3622; }
+.avail-badge.unavailable { background: #f8d7da; color: #842029; }
+.room-features { font-size: 12px; color: #aaa; margin-bottom: 12px; }
+.room-footer { display: flex; align-items: center; justify-content: space-between; }
+.room-price { font-size: 16px; font-weight: 700; color: #0f3460; }
+.room-price span { font-size: 11px; font-weight: 400; color: #aaa; }
+.room-actions { display: flex; gap: 8px; }

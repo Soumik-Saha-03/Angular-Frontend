@@ -1,0 +1,86 @@
+<div class="page">
+  <div class="page-header">
+    <h1>📊 Manager Dashboard</h1>
+    <p>Overview of your hotel operations.</p>
+  </div>
+
+  <div *ngIf="loading()" class="loading">Loading dashboard...</div>
+
+  <div *ngIf="!loading() && noHotel()" class="no-hotel-card">
+    <div class="no-hotel-icon">🏨</div>
+    <h2>No Hotel Registered</h2>
+    <p>You don't have a hotel yet. Create one to get started.</p>
+    <a routerLink="/manager/hotel-profile" class="btn-create">+ Create My Hotel</a>
+  </div>
+
+  <ng-container *ngIf="!loading() && !noHotel() && hotel() as h">
+    <!-- Hotel Info -->
+    <div class="hotel-banner">
+      <div>
+        <div class="hotel-name">{{ h.name }}</div>
+        <div class="hotel-location">📍 {{ h.location }}</div>
+      </div>
+      <span class="approval-badge" [class.approved]="h.approval" [class.pending]="!h.approval">
+        {{ h.approval ? '✅ Approved' : '⏳ Pending Approval' }}
+      </span>
+    </div>
+
+    <!-- Informational note when pending -->
+    <div *ngIf="!h.approval" class="info-banner">
+      <div class="info-banner-icon">ℹ️</div>
+      <div class="info-banner-body">
+        <strong>Awaiting Admin Approval</strong>
+        <p>Your hotel is under review. You can set up your <a routerLink="/manager/hotel-profile">hotel profile</a> and <a routerLink="/manager/rooms">rooms</a> now. Guests won't see your hotel or make bookings until it is approved.</p>
+      </div>
+    </div>
+
+    <!-- Approved: KPIs + bookings -->
+    <ng-container *ngIf="h.approval">
+      <div class="kpi-row">
+        <div class="kpi-card">
+          <div class="kpi-icon">📋</div>
+          <div class="kpi-value">{{ bookings().length }}</div>
+          <div class="kpi-label">Total Bookings</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-icon">✅</div>
+          <div class="kpi-value">{{ confirmed }}</div>
+          <div class="kpi-label">Confirmed</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-icon">🔑</div>
+          <div class="kpi-value">{{ checkedIn }}</div>
+          <div class="kpi-label">Checked In</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-icon">⭐</div>
+          <div class="kpi-value">{{ rating() | number:'1.1-1' }}</div>
+          <div class="kpi-label">Rating ({{ reviewCount() }} reviews)</div>
+        </div>
+      </div>
+
+      <div class="section-card">
+        <div class="section-header">
+          <h2>Recent Bookings</h2>
+          <a routerLink="/manager/bookings" class="link-all">View All →</a>
+        </div>
+        <div *ngIf="recentBookings.length === 0" class="empty">No bookings yet.</div>
+        <table *ngIf="recentBookings.length > 0" class="data-table">
+          <thead>
+            <tr><th>Booking ID</th><th>User</th><th>Room</th><th>Check In</th><th>Check Out</th><th>Status</th></tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let b of recentBookings">
+              <td>#{{ b.bookingId }}</td>
+              <td>#{{ b.userId }}</td>
+              <td>#{{ b.roomId }}</td>
+              <td>{{ b.checkInDate }}</td>
+              <td>{{ b.checkOutDate }}</td>
+              <td><span class="badge" [ngClass]="statusClass(b.status)">{{ b.status }}</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </ng-container>
+  </ng-container>
+</div>

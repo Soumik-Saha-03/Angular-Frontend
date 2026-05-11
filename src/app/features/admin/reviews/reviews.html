@@ -1,0 +1,43 @@
+<div class="page">
+  <div class="page-header">
+    <h1>⭐ Review Management</h1>
+    <p>Search and moderate hotel reviews.</p>
+  </div>
+
+  <div class="search-bar">
+    <input type="number" [(ngModel)]="hotelId" placeholder="Enter Hotel ID..."
+      class="search-input" (keyup.enter)="search()" min="1" />
+    <button class="btn-search" (click)="search()">Search</button>
+  </div>
+
+  <div *ngIf="loading()" class="loading">Loading reviews...</div>
+
+  <div *ngIf="!loading() && searched" class="section-card">
+    <div *ngIf="reviews().length === 0" class="empty">No reviews found for Hotel #{{ hotelId }}.</div>
+    <table *ngIf="reviews().length > 0" class="data-table">
+      <thead>
+        <tr>
+          <th>ID</th><th>User ID</th><th>Hotel ID</th>
+          <th>Rating</th><th>Comment</th><th>Timestamp</th>
+          <th>Manager Response</th><th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let r of reviews()">
+          <td>#{{ r.reviewId }}</td>
+          <td>{{ r.userId }}</td>
+          <td>{{ r.hotelId }}</td>
+          <td class="stars">
+            <span *ngFor="let s of stars(r.rating)" class="star">{{ s }}</span>
+          </td>
+          <td class="comment-cell">{{ r.comment || '—' }}</td>
+          <td>{{ r.timestamp | date:'mediumDate' }}</td>
+          <td class="comment-cell">{{ r.managerResponse || '—' }}</td>
+          <td>
+            <button class="btn-danger" (click)="delete(r.reviewId)">Delete</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

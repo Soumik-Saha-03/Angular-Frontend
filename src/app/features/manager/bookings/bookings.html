@@ -1,0 +1,45 @@
+<div class="page">
+  <div class="page-header">
+    <h1>📋 Hotel Bookings</h1>
+    <p>Manage check-ins, check-outs and cancellations.</p>
+  </div>
+
+  <div *ngIf="loading()" class="loading">Loading bookings...</div>
+  <div *ngIf="!loading() && noHotel()" class="empty">Please register your hotel first.</div>
+
+  <!-- Pending approval -->
+  <div *ngIf="!loading() && !noHotel() && !hotelApproved()" class="pending-card">
+    <div class="pending-icon">⏳</div>
+    <h2>Awaiting Admin Approval</h2>
+    <p>Bookings will appear here once your hotel is approved by an admin. No guests can book your hotel until then.</p>
+  </div>
+
+  <div *ngIf="actionMsg()" class="success-msg">{{ actionMsg() }}</div>
+
+  <div *ngIf="!loading() && !noHotel() && hotelApproved()" class="section-card">
+    <div *ngIf="bookings().length === 0" class="empty">No bookings for your hotel yet.</div>
+    <table *ngIf="bookings().length > 0" class="data-table">
+      <thead>
+        <tr>
+          <th>Booking ID</th><th>User</th><th>Room</th>
+          <th>Check In</th><th>Check Out</th><th>Status</th><th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let b of bookings()">
+          <td>#{{ b.bookingId }}</td>
+          <td>#{{ b.userId }}</td>
+          <td>#{{ b.roomId }}</td>
+          <td>{{ b.checkInDate }}</td>
+          <td>{{ b.checkOutDate }}</td>
+          <td><span class="badge" [ngClass]="statusClass(b.status)">{{ b.status }}</span></td>
+          <td class="action-cell">
+            <button *ngIf="b.status === 'CONFIRMED'"  class="btn-checkin"  (click)="checkIn(b.bookingId)">Check In</button>
+            <button *ngIf="b.status === 'CHECKED_IN'" class="btn-checkout" (click)="checkOut(b.bookingId)">Check Out</button>
+            <button *ngIf="b.status === 'CONFIRMED'"  class="btn-danger"   (click)="cancel(b.bookingId)">Cancel</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

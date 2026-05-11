@@ -1,0 +1,8 @@
+.star-row { display: inline-flex; gap: 2px; }
+.star { color: #ddd; transition: color 0.12s; user-select: none; }
+.star.filled { color: #f39c12; }
+.editable .star { cursor: pointer; }
+.editable .star:hover { transform: scale(1.15); }
+.size-sm .star { font-size: 14px; }
+.size-md .star { font-size: 20px; }
+.size-lg .star { font-size: 28px; }

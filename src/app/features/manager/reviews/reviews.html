@@ -1,0 +1,62 @@
+<div class="page">
+  <div class="page-header">
+    <h1>⭐ Guest Reviews</h1>
+    <p>View and respond to guest reviews for your hotel.</p>
+  </div>
+
+  <div *ngIf="loading()" class="loading">Loading reviews...</div>
+  <div *ngIf="!loading() && noHotel()" class="empty">Please register your hotel first.</div>
+
+  <div *ngIf="successMsg()" class="success-msg">{{ successMsg() }}</div>
+
+  <ng-container *ngIf="!loading() && !noHotel()">
+    <!-- Rating Summary -->
+    <div class="rating-summary">
+      <div class="rating-big">{{ rating() | number:'1.1-1' }}</div>
+      <div class="rating-stars">
+        <span *ngFor="let s of stars(rating())" class="star">{{ s }}</span>
+      </div>
+      <div class="rating-count">Based on {{ reviews().length }} review{{ reviews().length !== 1 ? 's' : '' }}</div>
+    </div>
+
+    <div class="section-card">
+      <div *ngIf="reviews().length === 0" class="empty">No reviews yet.</div>
+      <div class="review-list">
+        <div *ngFor="let r of reviews()" class="review-item">
+          <div class="review-header">
+            <div class="review-stars-row">
+              <span *ngFor="let s of stars(r.rating)" class="star">{{ s }}</span>
+              <span class="review-rating-num">{{ r.rating }}/5</span>
+            </div>
+            <div class="review-meta">User #{{ r.userId }} · {{ r.timestamp | date:'mediumDate' }}</div>
+          </div>
+
+          <p class="review-comment">{{ r.comment || 'No comment provided.' }}</p>
+
+          <!-- Existing reply -->
+          <div *ngIf="r.managerResponse && replyMode() !== r.reviewId" class="manager-reply">
+            <strong>Your reply:</strong> {{ r.managerResponse }}
+            <button class="btn-link" (click)="replyMode.set(r.reviewId); replyText = r.managerResponse">Edit</button>
+          </div>
+
+          <!-- Reply form -->
+          <div *ngIf="replyMode() === r.reviewId" class="reply-form">
+            <textarea [(ngModel)]="replyText" class="reply-input" rows="3" placeholder="Write your response..."></textarea>
+            <div class="reply-actions">
+              <button class="btn-reply" (click)="submitReply(r.reviewId)" [disabled]="saving()">
+                {{ saving() ? 'Sending...' : 'Submit Reply' }}
+              </button>
+              <button class="btn-cancel" (click)="replyMode.set(null); replyText=''">Cancel</button>
+            </div>
+          </div>
+
+          <!-- Reply button (if no reply yet) -->
+          <button *ngIf="!r.managerResponse && replyMode() !== r.reviewId"
+                  class="btn-reply-open" (click)="replyMode.set(r.reviewId)">
+            💬 Reply to this review
+          </button>
+        </div>
+      </div>
+    </div>
+  </ng-container>
+</div>

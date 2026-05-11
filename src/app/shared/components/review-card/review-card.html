@@ -1,0 +1,23 @@
+<div class="review-card">
+  <div class="review-header">
+    <div class="reviewer-info">
+      <span class="reviewer-avatar">👤</span>
+      <span class="reviewer-id">User #{{ review.userId }}</span>
+    </div>
+    <div class="review-meta">
+      <app-star-rating [rating]="review.rating" size="sm" />
+      <span class="review-date">{{ review.timestamp | date:'mediumDate' }}</span>
+    </div>
+  </div>
+
+  <p class="review-comment" *ngIf="review.comment">{{ review.comment }}</p>
+  <p class="review-comment empty" *ngIf="!review.comment">No comment provided.</p>
+
+  <div class="manager-reply" *ngIf="review.managerResponse">
+    <span class="reply-label">💬 Manager's response</span>
+    <p class="reply-text">{{ review.managerResponse }}</p>
+    <span class="reply-date" *ngIf="review.responseTimestamp">
+      {{ review.responseTimestamp | date:'mediumDate' }}
+    </span>
+  </div>
+</div>

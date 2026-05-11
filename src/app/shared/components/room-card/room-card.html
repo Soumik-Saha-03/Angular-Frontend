@@ -1,0 +1,31 @@
+<div class="room-card" [class.unavailable]="!room.availability">
+  <!-- Image -->
+  <div class="room-img">
+    <img *ngIf="room.imageUrl" [src]="room.imageUrl" [alt]="room.type" />
+    <div *ngIf="!room.imageUrl" class="room-img-placeholder">🛏</div>
+  </div>
+
+  <!-- Availability ribbon -->
+  <div class="ribbon" [class.ribbon-green]="room.availability" [class.ribbon-grey]="!room.availability">
+    {{ room.availability ? 'Available' : 'Unavailable' }}
+  </div>
+
+  <!-- Body -->
+  <div class="room-body">
+    <div class="room-type">{{ room.type }}</div>
+    <div class="room-features">{{ room.features || 'Standard amenities' }}</div>
+
+    <div class="room-footer">
+      <div class="room-price">
+        ₹{{ room.price | number }}<span class="per-night">/night</span>
+      </div>
+      <button
+        class="btn-book"
+        [disabled]="!room.availability"
+        (click)="book.emit(room)"
+      >
+        {{ room.availability ? 'Book Now' : 'Unavailable' }}
+      </button>
+    </div>
+  </div>
+</div>

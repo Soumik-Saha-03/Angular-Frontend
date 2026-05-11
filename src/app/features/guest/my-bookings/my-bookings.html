@@ -1,0 +1,37 @@
+<div class="page">
+  <div class="page-header">
+    <h1>📋 My Bookings</h1>
+    <p>View and manage all your hotel bookings.</p>
+  </div>
+
+  <div *ngIf="loading()" class="loading">Loading bookings...</div>
+
+  <div *ngIf="!loading()" class="section-card">
+    <div *ngIf="bookings().length === 0" class="empty">
+      You have no bookings yet. <a routerLink="/guest/hotels">Browse hotels →</a>
+    </div>
+
+    <table *ngIf="bookings().length > 0" class="data-table">
+      <thead>
+        <tr>
+          <th>Booking ID</th><th>Hotel</th><th>Room</th>
+          <th>Check In</th><th>Check Out</th><th>Status</th><th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let b of bookings()">
+          <td>#{{ b.bookingId }}</td>
+          <td>#{{ b.hotelId }}</td>
+          <td>#{{ b.roomId }}</td>
+          <td>{{ b.checkInDate }}</td>
+          <td>{{ b.checkOutDate }}</td>
+          <td><span class="badge" [ngClass]="statusClass(b.status)">{{ b.status }}</span></td>
+          <td class="action-cell">
+            <button *ngIf="canCancel(b)" class="btn-danger" (click)="cancel(b.bookingId)">Cancel</button>
+            <button *ngIf="canReview(b)" class="btn-review" (click)="writeReview(b)">Write Review</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

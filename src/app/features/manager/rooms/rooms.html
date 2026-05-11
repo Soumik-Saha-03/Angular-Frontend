@@ -1,0 +1,121 @@
+<div class="page">
+  <div class="page-header-row">
+    <div>
+      <h1>🛏 Room Management</h1>
+      <p>Add and manage rooms for your hotel.</p>
+    </div>
+    <button *ngIf="!noHotel() && hotelApproved()" class="btn-primary" (click)="openCreate()">+ Add Room</button>
+  </div>
+
+  <div *ngIf="loading()" class="loading">Loading rooms...</div>
+  <div *ngIf="!loading() && noHotel()" class="empty">Please register your hotel first.</div>
+
+  <!-- Informational banner -->
+  <div *ngIf="!loading() && !noHotel() && !hotelApproved()" class="info-banner">
+    <div class="info-banner-icon">ℹ️</div>
+    <div class="info-banner-body">
+      <strong>Hotel Pending Approval</strong>
+      <p>You cannot add rooms until an admin approves your hotel. Once approved, rooms will become visible to guests.</p>
+    </div>
+  </div>
+
+  <div *ngIf="successMsg()" class="success-msg">{{ successMsg() }}</div>
+
+  <!-- ── Room Form Modal (Single Image Mode) ──────────────────────────────────────── -->
+  <div *ngIf="showForm()" class="form-overlay">
+    <div class="form-modal">
+      <div class="modal-header">
+        <h2>{{ editRoom() ? 'Edit Room' : 'Add New Room' }}</h2>
+        <button class="modal-close" (click)="closeForm()">✕</button>
+      </div>
+      <div *ngIf="errorMsg()" class="error-msg">{{ errorMsg() }}</div>
+
+      <!-- Single Image Section -->
+      <div class="gallery-section">
+        <div class="gallery-hero">
+          <!-- Directly bind to form.imageUrl -->
+          <img *ngIf="form.imageUrl" [src]="form.imageUrl" alt="Room preview" class="gallery-hero-img" />
+          <div *ngIf="!form.imageUrl" class="gallery-placeholder">
+            <span>🛏</span>
+            <p>Add room photo</p>
+          </div>
+        </div>
+
+        <!-- Action buttons for single image -->
+        <div class="btn-row" style="justify-content: center; margin-top: 10px; display: flex; gap: 10px;">
+          <label class="btn-pick-image" for="roomImgInput" style="cursor: pointer;">
+            📷 {{ form.imageUrl ? 'Change Photo' : 'Add Room Photo' }}
+          </label>
+          <button *ngIf="form.imageUrl" class="btn-danger" style="padding: 5px 15px;" (click)="form.imageUrl = ''">Remove</button>
+        </div>
+
+        <!-- Removed 'multiple' attribute -->
+        <input id="roomImgInput" type="file" accept="image/jpeg,image/png,image/webp,image/gif"
+          class="file-input-hidden" (change)="onFilesSelected($event)" />
+      </div>
+
+      <!-- Form fields -->
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Room Type *</label>
+          <input type="text" [(ngModel)]="form.type" class="form-input" placeholder="SINGLE / DOUBLE / SUITE..." />
+        </div>
+        <div class="form-group">
+          <label>Price per Night (₹) *</label>
+          <input type="number" [(ngModel)]="form.price" class="form-input" min="0" />
+        </div>
+        <div class="form-group full-width">
+          <label>Features</label>
+          <input type="text" [(ngModel)]="form.features" class="form-input" placeholder="AC, TV, WiFi..." />
+        </div>
+        <div class="form-group full-width">
+          <label class="checkbox-label">
+            <input type="checkbox" [(ngModel)]="form.availability" />
+            Available for booking
+          </label>
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <button class="btn-primary" (click)="save()" [disabled]="saving()">
+          {{ saving() ? 'Saving...' : (editRoom() ? 'Update Room' : 'Create Room') }}
+        </button>
+        <button class="btn-cancel" (click)="closeForm()">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Rooms Grid ───────────────────────────────────────────── -->
+  <div *ngIf="!loading() && !noHotel()" class="room-grid">
+    <div *ngIf="rooms().length === 0" class="empty-grid">No rooms yet. Add your first room!</div>
+
+    <div *ngFor="let r of rooms()" class="room-card">
+      <div class="room-img-wrap">
+        <!-- Bind directly to r.imageUrl -->
+        <ng-container *ngIf="r.imageUrl; else noImg">
+          <img [src]="r.imageUrl" [alt]="r.type" class="room-img" />
+        </ng-container>
+        <ng-template #noImg>
+          <div class="room-img-ph">🛏</div>
+        </ng-template>
+      </div>
+
+      <div class="room-body">
+        <div class="room-header">
+          <span class="room-type">{{ r.type }}</span>
+          <span class="avail-badge" [class.available]="r.availability" [class.unavailable]="!r.availability">
+            {{ r.availability ? 'Available' : 'Unavailable' }}
+          </span>
+        </div>
+        <div class="room-features">{{ r.features || '—' }}</div>
+        <div class="room-footer">
+          <div class="room-price">₹{{ r.price | number }}<span>/night</span></div>
+          <div class="room-actions">
+            <button class="btn-edit"   (click)="openEdit(r)">Edit</button>
+            <button class="btn-danger" (click)="delete(r.roomId)">Delete</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

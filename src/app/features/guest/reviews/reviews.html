@@ -1,0 +1,47 @@
+<div class="page">
+  <div class="page-header">
+    <h1>⭐ My Reviews</h1>
+    <p>Your hotel reviews and ratings.</p>
+  </div>
+
+  <!-- New Review Form -->
+  <div *ngIf="showForm" class="review-form-card">
+    <h2>Write a Review for Hotel #{{ hotelId }}</h2>
+
+    <div *ngIf="errorMsg()" class="error-msg">{{ errorMsg() }}</div>
+
+    <div class="star-picker">
+      <span *ngFor="let i of [1,2,3,4,5]" class="star-btn" [class.active]="i <= rating" (click)="setRating(i)">★</span>
+      <span class="rating-label">{{ rating }} / 5</span>
+    </div>
+
+    <textarea [(ngModel)]="comment" class="comment-input" rows="4"
+      placeholder="Share your experience (optional)..."></textarea>
+
+    <button class="btn-submit" (click)="submitReview()">Submit Review</button>
+  </div>
+
+  <div *ngIf="submitted()" class="success-msg">✅ Thank you! Your review has been submitted.</div>
+
+  <div *ngIf="loading()" class="loading">Loading reviews...</div>
+
+  <div *ngIf="!loading()" class="section-card">
+    <div *ngIf="reviews().length === 0" class="empty">You haven't written any reviews yet.</div>
+    <div class="review-list">
+      <div *ngFor="let r of reviews()" class="review-item">
+        <div class="review-header">
+          <div class="review-stars">
+            <span *ngFor="let s of stars(r.rating)" class="star">{{ s }}</span>
+          </div>
+          <div class="review-meta">
+            Hotel #{{ r.hotelId }} · {{ r.timestamp | date:'mediumDate' }}
+          </div>
+        </div>
+        <p class="review-comment">{{ r.comment || 'No comment provided.' }}</p>
+        <div *ngIf="r.managerResponse" class="manager-reply">
+          💬 Manager replied: {{ r.managerResponse }}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

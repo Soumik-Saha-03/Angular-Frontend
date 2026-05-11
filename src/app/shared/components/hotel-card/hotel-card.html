@@ -1,0 +1,24 @@
+<div class="hotel-card">
+  <!-- Image -->
+  <div class="card-img">
+    <img *ngIf="hotel.imageUrl" [src]="hotel.imageUrl" [alt]="hotel.name" />
+    <div *ngIf="!hotel.imageUrl" class="img-placeholder">🏨</div>
+  </div>
+
+  <!-- Body -->
+  <div class="card-body">
+    <h3 class="hotel-name">{{ hotel.name }}</h3>
+    <p class="hotel-location">📍 {{ hotel.location }}</p>
+    <p class="hotel-amenities">{{ hotel.amenities }}</p>
+
+    <div class="card-footer">
+      <div class="rating-row">
+        <app-star-rating [rating]="hotel.rating" size="sm" />
+        <span class="rating-num">{{ hotel.rating | number:'1.1-1' }}</span>
+      </div>
+      <button class="btn-view" (click)="viewDetails.emit(hotel.hotelId)">
+        View Rooms →
+      </button>
+    </div>
+  </div>
+</div>

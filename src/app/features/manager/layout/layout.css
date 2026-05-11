@@ -1,0 +1,26 @@
+.shell { display: flex; min-height: 100vh; background: #f4f6fa; }
+.sidebar {
+  width: 220px; background: #1a1a2e; color: white;
+  display: flex; flex-direction: column; flex-shrink: 0;
+  position: sticky; top: 0; height: 100vh; overflow-y: auto;
+}
+.sidebar-brand { padding: 24px 20px; font-size: 16px; font-weight: 700; color: #e94560; border-bottom: 1px solid rgba(255,255,255,0.08); }
+.sidebar-nav { flex: 1; padding: 12px 0; }
+.nav-item {
+  display: flex; align-items: center; gap: 12px;
+  padding: 12px 20px; color: rgba(255,255,255,0.65);
+  text-decoration: none; font-size: 14px; font-weight: 500;
+  transition: all 0.2s; border-left: 3px solid transparent;
+}
+.nav-item:hover { color: white; background: rgba(255,255,255,0.07); }
+.nav-item.active { color: white; background: rgba(233,69,96,0.15); border-left-color: #e94560; }
+.nav-icon  { font-size: 18px; width: 24px; text-align: center; }
+.sidebar-footer {
+  padding: 16px 20px; border-top: 1px solid rgba(255,255,255,0.08);
+  display: flex; flex-direction: column; gap: 10px;
+}
+.user-info { display: flex; flex-direction: column; gap: 2px; }
+.user-role { font-size: 10px; color: rgba(255,255,255,0.4); text-transform: uppercase; letter-spacing: 1px; }
+.user-name { font-size: 13px; color: white; font-weight: 600; }
+.btn-logout { padding: 8px; background: rgba(233,69,96,0.2); color: #e94560; border: none; border-radius: 8px; cursor: pointer; font-size: 13px; font-weight: 600; }
+.main-content { flex: 1; padding: 28px; overflow-y: auto; }

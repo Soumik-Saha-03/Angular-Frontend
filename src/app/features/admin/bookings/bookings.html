@@ -1,0 +1,31 @@
+<div class="page">
+  <div class="page-header">
+    <h1>📅 All Bookings</h1>
+    <p>View all bookings across all hotels.</p>
+  </div>
+
+  <div *ngIf="loading()" class="loading">Loading bookings...</div>
+
+  <div *ngIf="!loading()" class="section-card">
+    <div *ngIf="bookings().length === 0" class="empty">No bookings found.</div>
+    <table *ngIf="bookings().length > 0" class="data-table">
+      <thead>
+        <tr>
+          <th>Booking ID</th><th>User ID</th><th>Hotel ID</th>
+          <th>Room ID</th><th>Check In</th><th>Check Out</th><th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let b of bookings()">
+          <td>#{{ b.bookingId }}</td>
+          <td>{{ b.userId }}</td>
+          <td>{{ b.hotelId }}</td>
+          <td>{{ b.roomId }}</td>
+          <td>{{ b.checkInDate }}</td>
+          <td>{{ b.checkOutDate }}</td>
+          <td><span class="badge" [ngClass]="statusClass(b.status)">{{ b.status }}</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

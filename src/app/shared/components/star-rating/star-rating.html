@@ -1,0 +1,10 @@
+<span class="star-row" [class.editable]="editable" [class]="'size-' + size">
+  <span
+    *ngFor="let star of stars"
+    class="star"
+    [class.filled]="getClass(star) === 'filled'"
+    (mouseenter)="onHover(star)"
+    (mouseleave)="onLeave()"
+    (click)="onClick(star)"
+  >★</span>
+</span>

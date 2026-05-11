@@ -1,0 +1,37 @@
+.page-header { margin-bottom: 20px; }
+.page-header h1 { font-size: 22px; color: #1a1a2e; margin: 0 0 4px; }
+.page-header p  { color: #888; font-size: 14px; margin: 0; }
+.loading, .empty { text-align: center; padding: 40px; color: #888; }
+.success-msg { background: #d1e7dd; color: #0a3622; padding: 10px 14px; border-radius: 8px; font-size: 13px; margin-bottom: 16px; }
+.rating-summary {
+  background: linear-gradient(135deg, #16213e, #1a1a2e);
+  color: white; border-radius: 14px; padding: 28px;
+  display: flex; flex-direction: column; align-items: center; gap: 6px; margin-bottom: 20px;
+}
+.rating-big { font-size: 56px; font-weight: 800; color: #ffd700; line-height: 1; }
+.rating-stars { display: flex; gap: 4px; }
+.star { color: #f39c12; font-size: 22px; }
+.rating-count { font-size: 14px; color: rgba(255,255,255,0.6); margin-top: 4px; }
+.section-card { background: white; border-radius: 12px; padding: 24px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+.review-list { display: flex; flex-direction: column; gap: 0; }
+.review-item { padding: 18px 0; border-bottom: 1px solid #eee; }
+.review-item:last-child { border-bottom: none; }
+.review-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+.review-stars-row { display: flex; align-items: center; gap: 3px; }
+.review-stars-row .star { font-size: 16px; }
+.review-rating-num { font-size: 13px; color: #888; margin-left: 6px; }
+.review-meta { font-size: 12px; color: #aaa; }
+.review-comment { color: #333; font-size: 14px; margin: 0 0 10px; }
+.manager-reply {
+  background: #f0f4ff; border-left: 3px solid #0f3460;
+  padding: 8px 12px; font-size: 13px; color: #555;
+  border-radius: 0 6px 6px 0; display: flex; align-items: center; gap: 12px;
+}
+.btn-link { background: none; border: none; color: #0f3460; font-size: 12px; cursor: pointer; text-decoration: underline; }
+.reply-form { margin-top: 10px; }
+.reply-input { width: 100%; padding: 10px 12px; border: 1px solid #ddd; border-radius: 8px; font-size: 14px; resize: vertical; box-sizing: border-box; margin-bottom: 10px; }
+.reply-actions { display: flex; gap: 10px; }
+.btn-reply  { padding: 8px 18px; background: #0f3460; color: white; border: none; border-radius: 6px; cursor: pointer; font-size: 13px; font-weight: 600; }
+.btn-reply:disabled { background: #ccc; cursor: not-allowed; }
+.btn-cancel { padding: 8px 18px; background: #eee; color: #333; border: none; border-radius: 6px; cursor: pointer; font-size: 13px; }
+.btn-reply-open { margin-top: 8px; padding: 7px 14px; background: #f0f4ff; color: #0f3460; border: 1px solid #d0d8ff; border-radius: 6px; cursor: pointer; font-size: 13px; font-weight: 600; }

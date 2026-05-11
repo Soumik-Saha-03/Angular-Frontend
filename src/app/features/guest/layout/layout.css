@@ -1,0 +1,21 @@
+.shell { display: flex; flex-direction: column; min-height: 100vh; background: #f4f6fa; }
+.navbar {
+  display: flex; align-items: center; gap: 24px;
+  background: #1a1a2e; color: white;
+  padding: 0 28px; height: 60px; position: sticky; top: 0; z-index: 100;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+.brand { font-size: 18px; font-weight: 700; color: #e94560; margin-right: 16px; white-space: nowrap; }
+.nav-links { display: flex; gap: 4px; flex: 1; }
+.nav-links a {
+  color: rgba(255,255,255,0.7); text-decoration: none; padding: 8px 14px;
+  border-radius: 8px; font-size: 14px; font-weight: 500; transition: all 0.2s;
+}
+.nav-links a:hover, .nav-links a.active { color: white; background: rgba(255,255,255,0.12); }
+.nav-right { display: flex; align-items: center; gap: 14px; margin-left: auto; }
+.user-name { font-size: 13px; color: rgba(255,255,255,0.8); }
+.btn-logout {
+  padding: 7px 16px; background: #e94560; color: white;
+  border: none; border-radius: 8px; cursor: pointer; font-size: 13px; font-weight: 600;
+}
+.main-content { flex: 1; padding: 28px; max-width: 1200px; width: 100%; margin: 0 auto; }

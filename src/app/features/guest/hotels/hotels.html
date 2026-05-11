@@ -1,0 +1,38 @@
+<div class="page">
+  <div class="page-header">
+    <h1>🔍 Browse Hotels</h1>
+    <p>Find your perfect stay from our approved hotels.</p>
+  </div>
+
+  <div class="search-bar">
+    <input type="text" [(ngModel)]="name"     placeholder="Hotel name..."   class="search-input" />
+    <input type="text" [(ngModel)]="location" placeholder="Location..."      class="search-input" />
+    <button class="btn-search" (click)="search()">Search</button>
+    <button class="btn-reset"  (click)="reset()">Reset</button>
+  </div>
+
+  <div *ngIf="loading()" class="loading">Loading hotels...</div>
+
+  <div *ngIf="!loading()" class="hotel-grid">
+    <div *ngIf="hotels().length === 0" class="empty">No hotels found matching your search.</div>
+
+    <div *ngFor="let h of hotels()" class="hotel-card">
+      <div class="hotel-img">
+        <img *ngIf="h.imageUrl" [src]="h.imageUrl" [alt]="h.name" />
+        <div *ngIf="!h.imageUrl" class="img-placeholder">🏨</div>
+      </div>
+      <div class="hotel-body">
+        <h3 class="hotel-name">{{ h.name }}</h3>
+        <p class="hotel-location">📍 {{ h.location }}</p>
+        <p class="hotel-amenities">{{ h.amenities }}</p>
+        <div class="hotel-footer">
+          <div class="hotel-rating">
+            <span *ngFor="let s of stars(h.rating)" class="star">{{ s }}</span>
+            <span class="rating-num">{{ h.rating | number:'1.1-1' }}</span>
+          </div>
+          <a [routerLink]="['/guest/hotels', h.hotelId]" class="btn-view">View Rooms →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

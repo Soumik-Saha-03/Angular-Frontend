@@ -1,0 +1,76 @@
+<div class="page">
+  <div *ngIf="loading()" class="loading">Loading hotel...</div>
+
+  <ng-container *ngIf="!loading() && hotel() as h">
+    <div class="hotel-hero">
+      <img *ngIf="h.imageUrl" 
+           [src]="formatImage(h.imageUrl)" 
+           [alt]="h.name" 
+           class="hero-img" />
+      
+      <div *ngIf="!h.imageUrl" class="hero-placeholder">🏨</div>
+      <div class="hero-info">
+        <h1>{{ h.name }}</h1>
+        <p class="location">📍 {{ h.location }}</p>
+        <p class="amenities">{{ h.amenities }}</p>
+        <div class="rating-row">
+          <span *ngFor="let s of stars(rating())" class="star">{{ s }}</span>
+          <span class="rating-num">{{ rating() | number:'1.1-1' }} / 5</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-card date-filter">
+      <h2>🗓 Select Dates</h2>
+      <div class="date-row">
+        <label>Check In:  <input type="date" [(ngModel)]="checkIn"  class="date-input" /></label>
+        <label>Check Out: <input type="date" [(ngModel)]="checkOut" class="date-input" /></label>
+      </div>
+    </div>
+
+    <div class="section-card">
+      <h2>🛏 Available Rooms</h2>
+      <div *ngIf="rooms().length === 0" class="empty">No rooms listed for this hotel.</div>
+      <div class="room-grid">
+        <div *ngFor="let r of rooms()" class="room-card">
+          <div class="room-img">
+            <img *ngIf="r.imageUrl" 
+                 [src]="formatImage(r.imageUrl)" 
+                 [alt]="r.type" />
+            
+            <div *ngIf="!r.imageUrl" class="room-img-placeholder">🛏</div>
+          </div>
+          <div class="room-body">
+            <div class="room-type">{{ r.type }}</div>
+            <div class="room-features">{{ r.features }}</div>
+            <div class="room-footer">
+              <div class="room-price">₹{{ r.price | number }}<span>/night</span></div>
+              <button class="btn-book" [disabled]="!r.availability" (click)="bookRoom(r)">
+                {{ r.availability ? 'Book Now' : 'Unavailable' }}
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-card">
+      <h2>⭐ Guest Reviews ({{ reviews().length }})</h2>
+      <div *ngIf="reviews().length === 0" class="empty">No reviews yet.</div>
+      <div class="review-list">
+        <div *ngFor="let rv of reviews()" class="review-item">
+          <div class="review-header">
+            <span class="review-stars">
+              <span *ngFor="let s of stars(rv.rating)">{{ s }}</span>
+            </span>
+            <span class="review-date">{{ rv.timestamp | date:'mediumDate' }}</span>
+          </div>
+          <p class="review-comment">{{ rv.comment }}</p>
+          <div *ngIf="rv.managerResponse" class="manager-reply">
+            💬 Manager: {{ rv.managerResponse }}
+          </div>
+        </div>
+      </div>
+    </div>
+  </ng-container>
+</div>

@@ -1,0 +1,52 @@
+.page { display: flex; flex-direction: column; gap: 24px; }
+.page-header { margin-bottom: 4px; }
+.page-header h1 { font-size: 22px; color: #1a1a2e; margin: 0 0 4px; }
+.page-header p  { color: #888; font-size: 14px; margin: 0; }
+.loading { text-align: center; padding: 40px; color: #888; }
+.no-hotel-card {
+  background: white; border-radius: 14px; padding: 48px;
+  text-align: center; box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+.no-hotel-icon { font-size: 56px; margin-bottom: 16px; }
+.no-hotel-card h2 { font-size: 20px; color: #1a1a2e; margin: 0 0 8px; }
+.no-hotel-card p  { color: #888; margin: 0 0 20px; }
+.btn-create { padding: 12px 24px; background: #e94560; color: white; border-radius: 10px; text-decoration: none; font-weight: 700; }
+.hotel-banner {
+  background: linear-gradient(135deg, #16213e, #1a1a2e);
+  color: white; border-radius: 12px; padding: 20px 24px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.hotel-name { font-size: 18px; font-weight: 700; margin-bottom: 4px; }
+.hotel-location { font-size: 13px; color: rgba(255,255,255,0.6); }
+.approval-badge { padding: 6px 16px; border-radius: 20px; font-size: 13px; font-weight: 700; }
+.approval-badge.approved { background: #d1e7dd; color: #0a3622; }
+.approval-badge.pending  { background: #fff3cd; color: #664d03; }
+.info-banner {
+  display: flex; align-items: flex-start; gap: 16px;
+  background: #e8f4fd; border: 1px solid #90caf9;
+  border-radius: 12px; padding: 16px 20px;
+}
+.info-banner-icon { font-size: 24px; line-height: 1; flex-shrink: 0; }
+.info-banner-body strong { font-size: 14px; color: #0d47a1; display: block; margin-bottom: 4px; }
+.info-banner-body p { font-size: 13px; color: #1565c0; margin: 0; line-height: 1.5; }
+.info-banner-body a { color: #0d47a1; font-weight: 600; }
+.kpi-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.kpi-card { background: white; border-radius: 12px; padding: 20px 24px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); text-align: center; }
+.kpi-icon  { font-size: 28px; margin-bottom: 8px; }
+.kpi-value { font-size: 28px; font-weight: 700; color: #1a1a2e; }
+.kpi-label { font-size: 13px; color: #888; margin-top: 4px; }
+.section-card { background: white; border-radius: 12px; padding: 24px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+.section-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+.section-header h2 { font-size: 16px; font-weight: 700; color: #1a1a2e; margin: 0; }
+.link-all { color: #0f3460; font-size: 13px; text-decoration: none; font-weight: 600; }
+.empty { color: #aaa; text-align: center; padding: 16px; }
+.data-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.data-table th { background: #f8f9fa; padding: 10px 14px; text-align: left; font-weight: 600; color: #555; border-bottom: 2px solid #eee; }
+.data-table td { padding: 10px 14px; border-bottom: 1px solid #eee; }
+.badge { padding: 4px 10px; border-radius: 20px; font-size: 12px; font-weight: 600; }
+.confirmed   { background: #cfe2ff; color: #084298; }
+.checkin     { background: #d1e7dd; color: #0a3622; }
+.checkout    { background: #e2e3e5; color: #383d41; }
+.cancelled   { background: #f8d7da; color: #842029; }
+.reviewed    { background: #fff3cd; color: #664d03; }
+.not-reviewed { background: #fde8d8; color: #7b3f00; }

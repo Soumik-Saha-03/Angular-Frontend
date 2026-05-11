@@ -1,0 +1,11 @@
+<div class="overlay" (click)="cancelled.emit()">
+  <div class="dialog" (click)="$event.stopPropagation()">
+    <div class="dialog-icon" [class.danger]="danger">{{ danger ? '⚠️' : 'ℹ️' }}</div>
+    <h2 class="dialog-title">{{ title }}</h2>
+    <p class="dialog-message">{{ message }}</p>
+    <div class="dialog-actions">
+      <button class="btn-cancel" (click)="cancelled.emit()">{{ cancelLabel }}</button>
+      <button class="btn-confirm" [class.danger]="danger" (click)="confirmed.emit()">{{ confirmLabel }}</button>
+    </div>
+  </div>
+</div>
